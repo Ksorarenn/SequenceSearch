@@ -1,60 +1,52 @@
-import java.util.Random;
+//2 вариант
+//Задача:
+//В последовательности неотрицательных чётных целых чисел не превышающих 10000,
+//размером 1000 элементов найти число R удовлетворяющие следующим условиям:
+//R минимально
+//R кратно 21
+//R произведение 2х различных элементов последовательности
+//если такого числа нет вывести -1 за 1 проход
+
+import java.lang.reflect.Array;
+import java.util.*;
+import java.util.stream.IntStream;
+
 public class Main {
     public static void main(String[] args) {
-        int n = 1000;
-        int[] numbers = new int[n];
-        Random random = new Random();
-        for (int i = 0; i < n; i++) {
-            numbers[i] = random.nextInt(10000) + 1;
+        System.out.println("Hello, World!");
+        int[] A = new int[1000];
+        for (int i = 0; i < 1_000; i++) {
+            A[i] = ((int) (Math.random() * 10_001));
         }
-        int maxAll = -1;
-        int max7 = -1;
-        int max2 = -1;
-        int max14 = -1;
-        int secondMaxAll = -1;
-        for (int i = 0; i < n; i++) {
-            int num = numbers[i];
-            if (num > maxAll) {
-                secondMaxAll = maxAll;
-                maxAll = num;
-            } else if (num > secondMaxAll) {
-                secondMaxAll = num;
+        int min = -1;
+        int min_21 = -1;
+        int min_3 = -1;
+        int min_7 = -1;
+
+        for (int i = 0; i < 1_000 - 1; i++) {
+            if (A[i] % 21 == 0 && min_21 > A[i] || min_21 == -1) {
+                min_21 = A[i];
             }
-            if (num % 14 == 0) {
-                if (num > max14) {
-                    max14 = num;
-                }
+            else if (A[i] % 3 == 0 && min_3 > A[i] || min_3 == -1) {
+                min_3 = A[i];
             }
-            else if (num % 7 == 0) {
-                if (num > max7) {
-                    max7 = num;
-                }
+            else if(A[i] % 7 == 0&&min_7 > A[i] || min_7 == -1){
+                min_7 = A[i];
             }
-            else if (num % 2 == 0) {
-                if (num > max2) {
-                    max2 = num;
-                }
+            if(min < A[i]){
+                min = A[i];
             }
+
         }
-        int result = -1;
-        if (max14 != -1 && maxAll != -1) {
-            if (max14 == maxAll) {
-                if (secondMaxAll != -1) {
-                    result = Math.max(result, max14 * secondMaxAll);
-                }
-            } else {
-                result = Math.max(result, max14 * maxAll);
-            }
+        System.out.println(min +" "+ min_7+ " "+ min_3+ " " + min_21);
+        int R1 = min_21*min;
+        int R2 = min_3*min_7;
+        int last = Math.min(R2, R1);
+        if(!IntStream.of(A).anyMatch(x -> x == last)){
+            System.out.println(-1);
         }
-        if (max7 != -1 && max2 != -1) {
-            result = Math.max(result, max7 * max2);
+        else {
+            System.out.println(last);
         }
-        if (max14 != -1 && max7 != -1) {
-            result = Math.max(result, max14 * max7);
-        }
-        if (max14 != -1 && max2 != -1) {
-            result = Math.max(result, max14 * max2);
-        }
-        System.out.println(result != -1 ? result : -1);
-    }
-}
+    }}
+
